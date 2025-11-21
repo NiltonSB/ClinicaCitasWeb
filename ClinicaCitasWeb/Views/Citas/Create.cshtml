@@ -1,0 +1,28 @@
+﻿@model ClinicaCitasWeb.Models.Cita
+
+@{
+    ViewData["Title"] = "Crear Cita";
+}
+
+<h2 class="mt-3">Crear Nueva Cita</h2>
+
+<form asp-action="Create">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label class="form-label">Paciente</label>
+        <select asp-for="PacienteId" class="form-select" asp-items="ViewBag.Pacientes"></select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Médico</label>
+        <select asp-for="MedicoId" class="form-select" asp-items="ViewBag.Medicos"></select>
+    </div>
+
+    <input asp-for="FechaHora" type="datetime-local" class="form-control"
+           value="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm")" />
+
+
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary">Volver</a>
+</form>

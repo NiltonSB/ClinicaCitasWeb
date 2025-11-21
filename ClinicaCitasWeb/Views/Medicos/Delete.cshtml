@@ -1,0 +1,27 @@
+﻿@model ClinicaCitasWeb.Models.Medico
+
+@{
+    ViewData["Title"] = "Eliminar Médico";
+}
+
+<div class="container mt-4">
+
+    <h2 class="text-danger">Eliminar Médico</h2>
+
+    <div class="card shadow-sm p-4 mt-3">
+
+        <div class="alert alert-danger">
+            ¿Estás seguro que deseas eliminar este médico?
+        </div>
+
+        <p><strong>Nombre:</strong> @Model.Nombre</p>
+        <p><strong>Especialidad:</strong> @Model.Especialidad</p>
+
+        <form asp-action="Delete">
+            <input type="hidden" asp-for="Id" />
+            <button class="btn btn-danger">Eliminar</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+        </form>
+
+    </div>
+</div>

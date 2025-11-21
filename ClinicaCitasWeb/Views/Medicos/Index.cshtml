@@ -1,0 +1,58 @@
+﻿@model IEnumerable<ClinicaCitasWeb.Models.Medico>
+
+@{
+    ViewData["Title"] = "Médicos";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 style="color:#00796B;">Médicos</h2>
+
+        <a asp-action="Create" class="btn btn-success">
+            <i class="bi bi-person-plus"></i> Nuevo Médico
+        </a>
+    </div>
+
+    <div class="card shadow-sm p-3">
+        <table class="table table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>#</th>
+                    <th>Nombre</th>
+                    <th>Especialidad</th>
+                    <th>CMP</th>
+                    <th class="text-end">Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var m in Model)
+                {
+                    <tr>
+                        <td>@m.Id</td>
+                        <td>@m.Nombre</td>
+                        <td>@m.Especialidad</td>
+                        <td>@m.CMP</td>
+
+                        <td class="text-end">
+                            <div class="btn-group btn-group-sm">
+                                <a asp-action="Details" asp-route-id="@m.Id" class="btn btn-outline-secondary">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                <a asp-action="Edit" asp-route-id="@m.Id" class="btn btn-outline-primary">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@m.Id" class="btn btn-outline-danger">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+
+        </table>
+    </div>
+
+</div>

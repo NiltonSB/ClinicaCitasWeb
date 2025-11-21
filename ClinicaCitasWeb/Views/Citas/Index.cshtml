@@ -1,0 +1,80 @@
+﻿@model IEnumerable<ClinicaCitasWeb.Models.Cita>
+
+@{
+    ViewData["Title"] = "Gestión de Citas – Clínica Ricardo Palma";
+}
+
+<div class="container mt-4">
+
+    <div class="text-center mb-4">
+        <h2 style="color:#00796B; font-weight:600;">Gestión de Citas</h2>
+        <p class="text-muted">Clínica Ricardo Palma</p>
+    </div>
+
+    <div class="card shadow-lg p-4">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4 style="color:#004D40; font-weight:500;">Listado de citas programadas</h4>
+
+            <a asp-action="Create" class="btn btn-success">
+                <i class="bi bi-plus-circle"></i> Nueva Cita
+            </a>
+        </div>
+
+        <table class="table table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>#</th>
+                    <th>Paciente</th>
+                    <th>Médico</th>
+                    <th>Fecha</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    var badgeClass = item.Estado == "Confirmada" ? "bg-success"
+                    : item.Estado == "Cancelada" ? "bg-danger"
+                    : item.Estado == "Reprogramada" ? "bg-warning text-dark"
+                    : "bg-info";
+
+                    <tr>
+                        <td>@item.Id</td>
+                        <td>@item.Paciente.Nombre</td>
+                        <td>@item.Medico.Nombre (@item.Medico.Especialidad)</td>
+                        <td>@item.FechaHora.ToString("dd/MM/yyyy HH:mm")</td>
+
+                        <td>
+                            <span class="badge @badgeClass" style="font-size:0.9rem;">
+                                @item.Estado
+                            </span>
+                        </td>
+
+                        <td>
+                            <div class="btn-group" role="group">
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-secondary btn-sm">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                <a asp-action="Confirmar" asp-route-id="@item.Id" class="btn btn-outline-success btn-sm">
+                                    <i class="bi bi-check2-circle"></i>
+                                </a>
+                                <a asp-action="Cancelar" asp-route-id="@item.Id" class="btn btn-outline-danger btn-sm">
+                                    <i class="bi bi-x-circle"></i>
+                                </a>
+                                <a asp-action="Reprogramar" asp-route-id="@item.Id" class="btn btn-outline-warning btn-sm">
+                                    <i class="bi bi-calendar-event"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

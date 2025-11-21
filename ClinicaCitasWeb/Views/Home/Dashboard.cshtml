@@ -1,0 +1,79 @@
+﻿@{
+    ViewData["Title"] = "Dashboard - Clínica Ricardo Palma";
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4" style="color:#00796B; font-weight:600;">
+        Dashboard General
+    </h2>
+
+    <!-- TARJETAS -->
+    <div class="row g-4">
+
+        <div class="col-md-3">
+            <div class="card shadow-sm text-center p-3" style="border-left:6px solid #00796B;">
+                <h6 class="text-muted">Pacientes</h6>
+                <h2 class="fw-bold">@ViewBag.TotalPacientes</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm text-center p-3" style="border-left:6px solid #00897B;">
+                <h6 class="text-muted">Médicos</h6>
+                <h2 class="fw-bold">@ViewBag.TotalMedicos</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm text-center p-3" style="border-left:6px solid #009688;">
+                <h6 class="text-muted">Citas Totales</h6>
+                <h2 class="fw-bold">@ViewBag.TotalCitas</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm text-center p-3" style="border-left:6px solid #26A69A;">
+                <h6 class="text-muted">Citas Hoy</h6>
+                <h2 class="fw-bold">@ViewBag.CitasHoy</h2>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- GRÁFICO -->
+    <div style="max-width: 400px; margin: 0 auto;">
+        <canvas id="citasChart"></canvas>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+              const estados = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.Estados));
+
+        // Normalizamos propiedades (mayúscula o minúscula)
+        const labels = estados.map(e => e.Estado ?? e.estado);
+        const data = estados.map(e => e.Total ?? e.total);
+
+        new Chart(document.getElementById("citasChart"), {
+            type: "doughnut",
+            data: {
+                labels: labels,
+                datasets: [{
+                    data: data,
+                    backgroundColor: ['#00796B', '#00897B', '#009688', '#004D40']
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { position: "bottom" }
+                }
+            }
+        });
+
+    </script>
+}

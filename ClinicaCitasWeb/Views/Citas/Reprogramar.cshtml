@@ -1,0 +1,41 @@
+﻿@model ClinicaCitasWeb.Models.Cita
+
+@{
+    ViewData["Title"] = "Reprogramar Cita";
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-3" style="color:#00796B;">Reprogramar Cita</h2>
+
+    <div class="card shadow p-4">
+
+        <h5 class="mb-3">Detalles actuales</h5>
+
+        <p><strong>Paciente:</strong> @Model.PacienteId</p>
+        <p><strong>Médico:</strong> @Model.MedicoId</p>
+        <p><strong>Fecha actual:</strong> @Model.FechaHora.ToString("dd/MM/yyyy HH:mm")</p>
+
+        <hr />
+
+        <form asp-action="Reprogramar" method="post">
+            <input type="hidden" name="id" value="@Model.Id" />
+
+            <div class="mb-3">
+                <label class="form-label">Nueva Fecha y Hora</label>
+                <input type="datetime-local"
+                       class="form-control"
+                       name="nuevaFechaHora"
+                       required />
+            </div>
+
+            <button type="submit" class="btn btn-warning text-dark">
+                <i class="bi bi-calendar-event"></i> Reprogramar
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary ms-2">Cancelar</a>
+        </form>
+
+    </div>
+
+</div>

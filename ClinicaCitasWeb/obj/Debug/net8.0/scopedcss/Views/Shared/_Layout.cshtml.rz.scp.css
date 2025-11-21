@@ -1,0 +1,172 @@
+/* ===============================
+   GLOBAL
+   =============================== */
+html[b-p7gilrpa5w], body[b-p7gilrpa5w] {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body[b-p7gilrpa5w] {
+    display: flex;
+    flex-direction: column;
+    background-color: #FAFAFA;
+    font-family: "Segoe UI", sans-serif;
+}
+
+/* ===============================
+   LINKS Y TIPOGRAFÍA
+   =============================== */
+a[b-p7gilrpa5w] {
+    color: #00796B;
+    text-decoration: none;
+}
+
+    a:hover[b-p7gilrpa5w] {
+        color: #004D40;
+    }
+
+/* ===============================
+   NAVBAR
+   =============================== */
+.navbar-custom[b-p7gilrpa5w] {
+    background-color: #00796B !important;
+}
+
+    .navbar-custom .navbar-brand[b-p7gilrpa5w],
+    .navbar-custom .nav-link[b-p7gilrpa5w] {
+        color: white !important;
+        font-weight: 500;
+    }
+
+        .navbar-custom .nav-link:hover[b-p7gilrpa5w] {
+            color: #B2DFDB !important;
+        }
+
+/* ===============================
+   FOOTER (STICKY)
+   =============================== */
+footer[b-p7gilrpa5w] {
+    margin-top: auto !important;
+    background-color: #F5F5F5;
+    padding: 15px 0;
+    font-size: 0.9rem;
+    color: #555;
+    border-top: 1px solid #DDD;
+    text-align: center;
+}
+
+/* ===============================
+   CARDS
+   =============================== */
+.card[b-p7gilrpa5w] {
+    border-radius: 10px;
+    border: none;
+}
+
+    .card h6[b-p7gilrpa5w] {
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+
+/* ===============================
+   BOTONES
+   =============================== */
+.btn-primary[b-p7gilrpa5w],
+.btn-success[b-p7gilrpa5w],
+.btn-danger[b-p7gilrpa5w],
+.btn-warning[b-p7gilrpa5w],
+.btn-info[b-p7gilrpa5w] {
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+.btn-success[b-p7gilrpa5w] {
+    background-color: #00796B;
+    border-color: #00796B;
+}
+
+    .btn-success:hover[b-p7gilrpa5w] {
+        background-color: #00594F;
+        border-color: #00594F;
+    }
+
+/* ===============================
+   TABLAS MODERNAS
+   =============================== */
+.table[b-p7gilrpa5w] {
+    border-radius: 8px;
+    overflow: hidden;
+    background: white;
+}
+
+    .table thead[b-p7gilrpa5w] {
+        background-color: #004D40;
+        color: white;
+    }
+
+.table-hover tbody tr:hover[b-p7gilrpa5w] {
+    background-color: #E0F2F1;
+}
+
+/* ===============================
+   BADGES (Estados de Citas)
+   =============================== */
+.badge[b-p7gilrpa5w] {
+    font-size: 0.85rem;
+    padding: 6px 10px;
+    border-radius: 6px;
+}
+
+.bg-programada[b-p7gilrpa5w] {
+    background-color: #26C6DA !important;
+}
+
+.bg-confirmada[b-p7gilrpa5w] {
+    background-color: #2E7D32 !important;
+}
+
+.bg-cancelada[b-p7gilrpa5w] {
+    background-color: #C62828 !important;
+}
+
+.bg-reprogramada[b-p7gilrpa5w] {
+    background-color: #FFB300 !important;
+}
+
+/* ===============================
+   TOAST GLOBAL
+   =============================== */
+.toast[b-p7gilrpa5w] {
+    border-radius: 8px;
+    padding: 10px 16px;
+}
+
+/* ===============================
+   DASHBOARD CHART CONTAINER
+   =============================== */
+.chart-box[b-p7gilrpa5w] {
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+/* ===============================
+   FORMULARIOS
+   =============================== */
+.form-control[b-p7gilrpa5w], .form-select[b-p7gilrpa5w] {
+    border-radius: 6px;
+    border: 1px solid #CCC;
+}
+
+    .form-control:focus[b-p7gilrpa5w],
+    .form-select:focus[b-p7gilrpa5w] {
+        border-color: #00796B;
+        box-shadow: 0 0 0 .15rem rgba(0,121,107,.25);
+    }
+
+/* ===============================
+   SOMBRAS
+   =============================== */
+.shadow-soft[b-p7gilrpa5w] {
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}

@@ -1,0 +1,22 @@
+﻿@model ClinicaCitasWeb.Models.Medico
+
+@{
+    ViewData["Title"] = "Detalles del Médico";
+}
+
+<div class="container mt-4">
+
+    <h2 style="color:#00796B;">Detalles del Médico</h2>
+
+    <div class="card shadow-sm p-4 mt-3">
+
+        <p><strong>ID:</strong> @Model.Id</p>
+        <p><strong>Nombre:</strong> @Model.Nombre</p>
+        <p><strong>Especialidad:</strong> @Model.Especialidad</p>
+        <p><strong>CMP:</strong> @Model.CMP</p>
+
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Editar</a>
+        <a asp-action="Index" class="btn btn-secondary">Volver</a>
+
+    </div>
+</div>

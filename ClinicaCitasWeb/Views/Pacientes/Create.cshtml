@@ -1,0 +1,39 @@
+﻿@model ClinicaCitasWeb.Models.Paciente
+
+@{
+    ViewData["Title"] = "Crear Paciente";
+}
+
+<div class="container mt-4">
+
+    <h2 style="color:#00796B;">Registrar Nuevo Paciente</h2>
+
+    <div class="card shadow-sm p-4 mt-3">
+
+        <form asp-action="Create">
+            <div class="mb-3">
+                <label class="form-label">Nombre Completo</label>
+                <input asp-for="Nombre" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Documento</label>
+                <input asp-for="Documento" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Teléfono</label>
+                <input asp-for="Telefono" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Correo Electrónico</label>
+                <input asp-for="Correo" class="form-control" />
+            </div>
+
+            <button class="btn btn-success">Guardar</button>
+            <a asp-action="Index" class="btn btn-secondary">Volver</a>
+        </form>
+
+    </div>
+</div>

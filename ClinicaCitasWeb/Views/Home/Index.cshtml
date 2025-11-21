@@ -1,0 +1,37 @@
+﻿@{
+    ViewData["Title"] = "Inicio – Clínica Ricardo Palma";
+}
+
+<div class="container mt-5">
+
+    <div class="text-center mb-5">
+        <h1 style="color:#00796B; font-weight:700;">Clínica Ricardo Palma</h1>
+        <p class="text-muted" style="font-size:1.1rem;">
+            Sistema de Gestión de Citas Médicas
+        </p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg p-4">
+
+                <h4 style="color:#004D40; font-weight:600;" class="text-center mb-3">
+                    Bienvenido
+                </h4>
+
+                <p class="text-muted text-center mb-4">
+                    Desde este sistema podrás gestionar las citas médicas de la clínica:
+                    programar, confirmar, cancelar y reprogramar.
+                </p>
+
+                <div class="text-center">
+                    <a asp-controller="Citas" asp-action="Index" class="btn btn-success btn-lg px-4">
+                        Ir a Gestión de Citas
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>
